@@ -1,0 +1,17 @@
+# Copy-ready ai.txt template.
+# Copy this file to the root of your website and replace every
+# {{PLACEHOLDER}} before publishing.
+#
+# AI use reservation for {{SITE_OR_PROJECT_NAME}}.
+# Rights holder: {{OWNER_NAME}}.
+# Contact: {{PERMISSION_CONTACT}}.
+# Website: https://{{DOMAIN}}/
+# No AI training, fine-tuning, distillation, synthetic data generation,
+# or text and data mining by any party without prior written permission
+# from {{OWNER_NAME}}. Search indexing is governed by robots.txt.
+# Full notice: {{NOTICE_URL_OR_LOCATION}}.
+# Scope note: ai.txt is an emerging reservation signal. Pair this file
+# with robots.txt and a copyright or licence notice.
+
+User-Agent: *
+Disallow: /
