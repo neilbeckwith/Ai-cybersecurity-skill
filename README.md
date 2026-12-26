@@ -92,7 +92,7 @@ The complete item-by-item guidance lives in `references/checklist.md`.
 
 ## Non-production and preview hardening
 
-Staging, development, QA, and pull-request preview sites carry production code paths, often with weaker access control, cloned data, and real credentials. Cloudflare reported in December 2026 that AI-powered attacks target staging, development, and test sites lacking production-level protections, with a reported 3,000% jump in incident response calls since December 1. That figure is a self-reported Cloudflare claim with commercial framing and no published baseline or methodology. The attack pattern stands on its own: every non-production surface needs production-grade protection.
+Staging, development, QA, and pull-request preview sites carry production code paths, often with weaker access control, cloned data, and real credentials. Cloudflare's December 2026 account, drawn from its Cloudforce One incident response and threat intelligence teams tracking activity across several environments, sectors, and geographies, describes one anonymized recent compromise in sequence: the production perimeter held, numbered pull-request preview URLs were enumerated, the same backend answered on an unprotected default platform hostname, and a valid API token then gave hours of account access. One anonymized case from a vendor source shows an attack path rather than a measured rate, and the path is the actionable part: every non-production surface needs production-grade protection.
 
 The checklist section **Non-production and preview surface hardening** covers:
 

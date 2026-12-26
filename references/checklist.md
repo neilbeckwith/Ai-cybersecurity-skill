@@ -349,14 +349,18 @@ Record one row per crawler or category:
 Staging, development, QA, and pull-request preview sites carry the same
 code, routes, and often the same data shape as production, usually with
 weaker access control. Attackers gain a softer target with production
-value. Cloudflare reported in December 2026 that AI-powered attacks
-target staging, development, and test sites lacking production-level
-protections, with a reported 3,000% jump in incident response calls
-since December 1. Cloudflare published that figure as a self-reported
-claim with commercial framing and no baseline or methodology, so treat
-the percentage as a directional warning and the attack pattern as the
-actionable part: every non-production surface needs production-grade
-protection, synthetic data, separated secrets, and a short lifetime.
+value. Cloudflare's December 2026 account, drawn from its Cloudforce
+One incident response and threat intelligence teams tracking activity
+across several environments, sectors, and geographies, describes one
+anonymized recent compromise in sequence: the production perimeter
+held against common probes, numbered pull-request preview URLs were
+enumerated until live previews answered, the same backend answered on
+an unprotected default platform hostname beside the protected custom
+domain, and a valid API token then gave hours of account access. One
+anonymized case from a vendor source shows an attack path rather than
+a measured rate. The path is the actionable part: every
+non-production surface needs production-grade protection, synthetic
+data, separated secrets, and a short lifetime.
 
 Apply this section to every environment beside production: staging,
 development, QA, branch and pull-request previews, and default platform
@@ -599,7 +603,7 @@ cleanup pass, recorded here in generic terms:
   and production gate secrets separated with fresh preview values.
 - Human-check widget hostnames trimmed to production domains, preview
   hostnames removed, and bad-token requests verified at 403.
-- Preview deployments pruned from 28 to 3, automation bypass secrets
+- Preview deployments pruned from 28 to 3 by platform deployment listing count before and after, automation bypass secrets
   revoked to a resting count of zero, and a blanked fallback deployment
   left returning an authentication challenge with old copies deleted.
 - Private applications verified behind identity-aware access on
