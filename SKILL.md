@@ -11,6 +11,8 @@ Audit the target application against `references/checklist.md`. Produce a report
 
 - Identify the application purpose, users, roles, data types, payments, integrations, deployment targets, and public URLs.
 
+- Inventory every non-production surface beside production: staging, development, QA, branch and pull-request previews, default platform hostnames such as `*.pages.dev`, `*.workers.dev`, `*.vercel.app` preview URLs, Netlify preview deploys, GitHub Pages sites, legacy workers and functions, old deployment URLs, and fallback mirrors. Record owner, purpose, data class, access control, and expiry per surface. Attackers target these surfaces for production value with weaker protection.
+
 - Identify trust boundaries: browser, mobile client, API, worker, database, storage, identity provider, payment provider, webhook sender, and third-party services.
 
 - Record the repository revision, deployment identifier, audit date, environments checked, and access level.
@@ -30,6 +32,8 @@ Audit the target application against `references/checklist.md`. Produce a report
 - Run existing tests and project-native security or dependency checks where available. Record commands and outcomes.
 
 - Check the deployed application with safe requests: redirects, headers, cookie attributes, public routes, error responses, caching, and login behaviour.
+
+- Check every inventoried non-production surface with safe requests: unauthenticated preview access, default hostname redirects or disabled state, deleted deployment and legacy worker URLs, security headers beside production, and bad human-check token behaviour.
 
 - Verify identity-provider, database, storage, payment, and cloud settings through approved read-only access where available.
 
@@ -87,6 +91,8 @@ Audit the target application against `references/checklist.md`. Produce a report
 
 - Confirm rollback and disaster recovery through a rehearsal, restore test, or documented deployment history.
 
+- Confirm non-production hardening item by item against the checklist section: production-equivalent authentication on previews including wildcard hostname patterns, synthetic data with separate test credentials, separated preview and production secret values, pruned and expiring preview deployments, controlled default hostnames, bot protection and rate limiting in every environment, header and CSP parity, human-check hostname allowlists holding production hostnames only, database retention by record class, legacy worker and stale token removal, restricted and SHA-pinned CI actions, branch protection, and vulnerability alerts with private reporting.
+
 ## Recommend remediation
 
 - Give each finding a concrete fix, affected files or settings, acceptance test, owner where known, and release priority.
@@ -99,7 +105,7 @@ Audit the target application against `references/checklist.md`. Produce a report
 
 - State cost, downtime, migration, and user-impact considerations before recommending a production change.
 
-- Obtain explicit approval before changing production settings, rotating credentials, deleting deployments, or altering access for existing users.
+- Obtain explicit approval before changing production settings, rotating credentials, deleting deployments, or altering access for existing users. The same approval rule covers deleting preview deployments, legacy workers, fallback mirrors, and stale tokens, and tightening access on staging or preview surfaces.
 
 ## Write the report
 

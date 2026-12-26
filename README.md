@@ -83,11 +83,33 @@ Helper output supports triage. A detected file or pattern still requires reviewe
 - Webhooks, payments, error handling, logging, uptime monitoring, and performance monitoring
 - Security, unit, integration, end-to-end, and load testing
 - CI/CD, staging, rollback, and disaster recovery
+- Non-production and preview surface hardening: staging, dev, QA, pull-request previews, and default platform hostnames
 - Privacy, terms, account deletion, caching, and pagination
 - Lazy loading, image optimization, code optimization, loading states, and empty states
 - Mobile responsiveness, cross-browser compatibility, accessibility, and search visibility
 
 The complete item-by-item guidance lives in `references/checklist.md`.
+
+## Non-production and preview hardening
+
+Staging, development, QA, and pull-request preview sites carry production code paths, often with weaker access control, cloned data, and real credentials. Cloudflare reported in December 2026 that AI-powered attacks target staging, development, and test sites lacking production-level protections, with a reported 3,000% jump in incident response calls since December 1. That figure is a self-reported Cloudflare claim with commercial framing and no published baseline or methodology. The attack pattern stands on its own: every non-production surface needs production-grade protection.
+
+The checklist section **Non-production and preview surface hardening** covers:
+
+- Inventory of staging, dev, QA, pull-request preview, and default-hostname surfaces (`*.pages.dev`, `*.workers.dev`, `*.vercel.app` previews, Netlify previews, GitHub Pages), with owner, data class, access control, and expiry per surface
+- Production-equivalent authentication on previews, including wildcard hostname patterns, failing closed
+- Synthetic data and separate test credentials in non-production; cloned production data and real credentials stay out
+- Separated preview and production secret values, per site and per environment, with automation bypass secrets revoked to a resting count of zero
+- Preview deployment pruning and expiry, plus blanking or deleting fallback mirrors
+- Default hostname control: redirects to the custom domain for public sites, disabled default hostnames for private workers, preview URLs off where production traffic is the only need
+- Crawler and bot protection, rate limiting, and security header and CSP parity in every environment
+- Human-check hostname allowlists holding exact production hostnames, with preview hostnames removed
+- Database and data retention by record class, applied to preview databases as well
+- Legacy worker, function, and stale token removal, with two-factor authentication on provider accounts
+- CI workflow action pinning to full commit SHAs, restricted Actions permissions, branch protection, vulnerability alerts, and private vulnerability reporting
+- Verification steps proving each check with live requests: challenged previews, 404s on retired URLs, bad-token 403s, manifest comparisons, and green workflow runs after settings changes
+
+A worked example in the checklist records a December 2026 cleanup of a personal-site and application estate in generic terms: legacy workers deleted, secrets separated per site and environment, preview deployments pruned, private applications verified behind identity-aware access, repository settings hardened, and every change verified live.
 
 ## Repository contents
 
@@ -119,4 +141,4 @@ GitHub Pages is unnecessary for this repository. The deliverable is a skill, ref
 
 ## Source note
 
-The checklist expands a production-readiness list shared by Cybersecurity Lad (`@CyberSecLad`) into an auditable workflow with applicability rules and evidence requirements.
+The checklist expands a production-readiness list shared by Cybersecurity Lad (`@CyberSecLad`) into an auditable workflow with applicability rules and evidence requirements. The non-production and preview hardening section responds to Cloudflare reporting in December 2026 on AI-powered attacks against staging, development, and test sites, and records checks from a December 2026 security cleanup as a worked example.

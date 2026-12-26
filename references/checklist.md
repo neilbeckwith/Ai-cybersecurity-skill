@@ -187,7 +187,8 @@ Use one status per item: Covered, Partial, Gap, Not applicable, or Unverified. C
 ### Staging environment
 
 - Mirror production configuration with separate data and secrets. Test migrations, authentication, payments, webhooks, and human checks before release.
-- Evidence: staging URL access control, configuration comparison, release checklist.
+- Protect staging and every preview surface under the non-production and preview surface hardening section below, with synthetic data, separated secrets, and production-equivalent access control.
+- Evidence: staging URL access control, configuration comparison, release checklist, non-production surface inventory.
 
 ### Rollback strategy
 
@@ -342,6 +343,285 @@ Record one row per crawler or category:
 | AI answer crawler | Answer generation with possible citation | Allow or decline | Referral value and reuse risk | Date |
 | AI training crawler | Model training or dataset collection | Allow or decline | Rights reservation | Date |
 | Unknown scraper | Unclassified automated access | Challenge, rate-limit, or block | Abuse and load risk | Date |
+
+## Non-production and preview surface hardening
+
+Staging, development, QA, and pull-request preview sites carry the same
+code, routes, and often the same data shape as production, usually with
+weaker access control. Attackers gain a softer target with production
+value. Cloudflare reported in December 2026 that AI-powered attacks
+target staging, development, and test sites lacking production-level
+protections, with a reported 3,000% jump in incident response calls
+since December 1. Cloudflare published that figure as a self-reported
+claim with commercial framing and no baseline or methodology, so treat
+the percentage as a directional warning and the attack pattern as the
+actionable part: every non-production surface needs production-grade
+protection, synthetic data, separated secrets, and a short lifetime.
+
+Apply this section to every environment beside production: staging,
+development, QA, branch and pull-request previews, and default platform
+hostnames such as `*.pages.dev`, `*.workers.dev`, `*.vercel.app`
+preview URLs, Netlify preview and branch deploys, and GitHub Pages
+sites. Mark an item Not applicable only after the inventory below shows
+the surface class stays absent.
+
+### Non-production surface inventory
+
+- List every reachable surface: production domains, staging and QA
+  hosts, branch and pull-request preview URL patterns, default platform
+  hostnames, legacy workers and functions, old deployment URLs, and
+  forgotten APIs. Record owner, purpose, data class, access control,
+  and expiry for each entry.
+- Sweep platform consoles and APIs for deployments, workers, functions,
+  environments, and tokens, because memory misses surfaces created
+  during experiments, migrations, and incident fixes.
+- Evidence: dated inventory table, platform deployment and worker
+  listings, DNS record review, and a disposition for every entry: keep
+  with protection, redirect to production, authenticate, or delete.
+
+### Production-equivalent protection on previews
+
+- Put authentication in front of every non-production surface holding
+  real code paths, data, or credentials: identity-aware access control
+  such as Cloudflare Access, platform SSO protection, or a server-side
+  password gate with rate limiting and a human check.
+- Cover preview wildcard patterns as well as named staging hosts.
+  Access policies need entries for the production hostname and the
+  preview hostname pattern, for example `*.pages.dev` beside the custom
+  domain.
+- Fail closed. A preview missing a required secret, identity provider,
+  or human-check key refuses login rather than serving the application.
+- Evidence: unauthenticated request to a preview URL returns a login
+  redirect or 401/403, access policy listing with named people or
+  groups, and a successful authorized login test.
+
+### Synthetic data and credentials in non-production
+
+- Seed staging, QA, and previews with synthetic or anonymized data.
+  Cloned production databases, production backups, real user records,
+  and real payment data stay out of non-production environments.
+- Issue separate test credentials for every external service. Production
+  API keys, production database credentials, and production signing
+  secrets stay out of preview configuration.
+- Scrub logs, error reports, analytics, and support inboxes copied into
+  test environments with the same rule.
+- Evidence: seed-data source, environment variable names with values
+  redacted, database account list per environment, and a scan showing
+  production credential names stay absent from preview settings.
+
+### Separated preview and production secrets
+
+- Give preview and production separate values for every gate password,
+  session secret, shared service secret, and signing key. A leaked
+  preview secret then grants access to preview only.
+- Separate shared secrets per site as well as per environment, so one
+  site compromise stays contained to that site.
+- Revoke automation protection-bypass secrets after use and keep the
+  resting count at zero where the platform allows. Verification tools
+  can mint fresh bypass secrets, so recheck the count after every
+  verification run.
+- Evidence: secret inventory by name, scope, and environment with values
+  redacted; bypass-secret count; rotation record after any exposure.
+
+### Preview deployment pruning and expiry
+
+- Prune old preview and rollback deployments to a small named set:
+  current production plus the rollback candidates the team actually
+  uses. Every retained deployment keeps serving old code with its
+  deployment-time environment snapshot.
+- Set preview expiry where the platform supports expiry, and delete
+  branch previews when the branch merges or closes.
+- Blank or delete fallback and mirror deployments after a migration.
+  A forgotten fallback holding an old copy of a private application
+  stays reachable long after production moves.
+- Evidence: deployment list before and after pruning with counts,
+  retained deployment identifiers, deleted deployment URL returning
+  404, and expiry settings.
+
+### Default hostname control
+
+- Redirect default platform hostnames to the custom domain where the
+  site is public, for example `*.pages.dev` mirrors returning a 301 to
+  the production domain with path and query preserved.
+- Disable default hostnames for private workers and APIs, for example
+  turning off `workers.dev` for an internal mailer or service worker
+  reached through service bindings.
+- Keep preview URLs disabled on workers and functions serving only
+  production traffic.
+- Evidence: live request to each default hostname showing redirect,
+  404, or authentication challenge; worker settings showing preview
+  URLs disabled.
+
+### Crawler and bot protection on non-production
+
+- Apply bot management and AI-training crawler blocking to staging and
+  preview zones with the same policy as production, and keep
+  non-production hosts out of search indexes with authentication first
+  and `noindex` as a secondary signal.
+- Challenge automated traffic on login, form, quiz, and expensive API
+  routes in every environment.
+- Evidence: bot-management settings per zone or project, crawler policy
+  record, and a non-browser request receiving a challenge or block
+  response.
+
+### Rate limiting on every environment
+
+- Rate-limit login attempts, form submissions, quiz starts, password
+  recovery, and expensive endpoints in preview and staging with limits
+  at or below production values.
+- Return a clear 429 response past the limit and alert on sustained
+  limiting, because preview abuse often precedes production abuse.
+- Evidence: limit configuration, a controlled burst test or platform
+  rule listing, and log lines showing limited requests.
+
+### Security header and CSP parity
+
+- Serve the same Content Security Policy and security headers in
+  staging and preview as production: CSP in enforcing mode after a
+  report-only trial, `X-Content-Type-Options`, `Referrer-Policy`,
+  `Permissions-Policy`, and frame protection.
+- Inventory external origins before enforcing CSP so human checks,
+  analytics, and map tiles keep working under the policy.
+- Evidence: response headers from production and one preview URL side
+  by side, CSP violation report review, and a browser render under the
+  enforcing policy.
+
+### Human-check hostname allowlists
+
+- List exact production hostnames on every Turnstile or comparable
+  human-check widget. Preview and default platform hostnames stay off
+  the allowlist, so tokens minted on a preview cannot replay against
+  production.
+- Verify token hostname, action, and freshness on the server, with
+  hostname fallbacks in code matching the allowlist exactly.
+- Evidence: widget hostname listing, server verification code, and a
+  bad-token request returning 403 on each protected route.
+
+### Database and data retention
+
+- Set retention for every stored record class: form messages, score
+  submissions, sessions, logs, and backups each carry a deletion age,
+  with aggregate counts kept only where records hold no personal data.
+- Run retention in code on a schedule or opportunistically on writes,
+  and test the deletion path with aged test rows.
+- Apply the same retention to preview databases, and delete preview
+  databases with their deployments.
+- Evidence: retention table by record class, deletion code or job,
+  aged-row test result, and current row counts.
+
+### Legacy worker, function, and token removal
+
+- Delete legacy workers, functions, and routes after migrations, and
+  verify the old URLs return 404. Save public page copies before
+  deletion where the content matters.
+- Remove unused secrets from production configuration, including guest
+  login credentials and retired session secrets left by earlier designs.
+- Inventory API tokens across providers: owner, scope, expiry, and last
+  use. Delete stale tokens, prefer expiring tokens, enable two-factor
+  authentication on every provider account, and verify the final token
+  list contains only current credentials.
+- Evidence: worker and function listing after cleanup, 404 checks on
+  retired URLs, secret-name inventory, token list with expiry dates,
+  and two-factor status per provider.
+
+### CI workflow pinning and restricted Actions
+
+- Restrict workflow actions to an allowlist, GitHub-owned actions as
+  the default, with third-party actions admitted by explicit pattern
+  after review.
+- Pin every action to a full commit SHA with a version comment, and
+  require SHA pinning in repository settings where workflows exist.
+  Check internal dependencies of pinned actions, because a pinned
+  upload action can still call an unpinned internal action and fail
+  setup under enforcement.
+- Disable Actions entirely on repositories with no workflows and no
+  Pages deployment, keep default workflow token permissions read-only,
+  and delete stale deployment environments left by disabled Pages
+  sites.
+- Add concurrency cancellation and dependency caching so rapid pushes
+  cancel superseded runs instead of mailing a failure per commit.
+- Evidence: Actions permission settings per repository, workflow files
+  with SHA pins, a green run on the pinned commit, and one real
+  deployment per site pattern after any settings change.
+
+### Branch protection
+
+- Protect the default branch on public repositories: block force
+  pushes and branch deletion, enforce the rules for administrators,
+  and add required reviews or status checks where team size supports
+  the friction.
+- Confirm the normal push, pull-request, and dependency-update flows
+  still work under the protection settings.
+- Evidence: branch protection settings, a direct push or merged pull
+  request landing under the rules, and a blocked force-push test where
+  safe to run.
+
+### Vulnerability alerts and private reporting
+
+- Enable vulnerability alerts and automated security updates on every
+  repository, public and private.
+- Enable private vulnerability reporting on public repositories so
+  researchers reach the owner without a public issue.
+- Triage alerts on a schedule and record exceptions with review dates.
+- Evidence: alert settings per repository, open alert count, and
+  private reporting status.
+
+### Verification that proves each check
+
+- Prove protection with live requests, not settings screens alone:
+  unauthenticated preview request challenged, deleted deployment and
+  legacy worker URLs returning 404, default hostnames redirecting or
+  disabled, bad human-check token returning 403, non-browser request
+  challenged, and production roots returning 200 with correct content.
+- Compare file manifests before and after redeploys so hardening
+  changes drop zero files, and confirm held or staged content stays
+  held.
+- Recheck continuous integration and every Pages or preview deployment
+  after settings changes, including internal action dependencies, and
+  read failed run logs through the API instead of re-dispatching a
+  failing workflow for diagnosis.
+- Record residual human checks plainly, such as a real form submission
+  or phone login, where automated verification stops short.
+- Evidence: dated verification log with request, expected result, and
+  observed result per surface; manifest comparison; workflow run
+  outcomes.
+
+### Worked example: December 2026 cleanup
+
+A personal-site and application estate applied this section in one
+cleanup pass, recorded here in generic terms:
+
+- Legacy workers deleted and verified 404; remaining workers limited to
+  a quiz gateway and an internal mailer with its default hostname
+  disabled and preview URLs off.
+- Shared service secret split per site, legacy shared value deleted
+  after redeployment, unused guest-login secrets removed, and preview
+  and production gate secrets separated with fresh preview values.
+- Human-check widget hostnames trimmed to production domains, preview
+  hostnames removed, and bad-token requests verified at 403.
+- Preview deployments pruned from 28 to 3, automation bypass secrets
+  revoked to a resting count of zero, and a blanked fallback deployment
+  left returning an authentication challenge with old copies deleted.
+- Private applications verified behind identity-aware access on
+  production and preview hostname patterns; public default hostnames
+  redirect to custom domains.
+- Rate limiting added to a public gateway, bot and crawler protection
+  aligned across all zones, CSP moved from report-only to enforcing on
+  public sites, and database retention coded by record class.
+- Repository estate hardened in the same pass: Actions restricted or
+  disabled per repository need, workflow actions pinned to full SHAs
+  with enforcement, stale deployment environments deleted,
+  vulnerability alerts and automated security updates enabled
+  everywhere, private vulnerability reporting enabled on public
+  repositories, and default-branch protection blocking force pushes
+  and deletion.
+- Stale provider token deleted and two-factor authentication enabled,
+  verified read-only after the account owner completed the dashboard
+  steps.
+- Verification closed the loop: live roots, redirects, 404s, access
+  challenges, header checks, manifest comparisons, and green workflow
+  runs recorded per surface, with phone submission checks named as the
+  residual human step.
 
 ## Release decision
 

@@ -102,6 +102,28 @@ Reason:
 | Bot management and human checks |  |  |  |  |
 | Access control for private material |  |  |  |  |
 | Search and AI-answer discoverability tradeoff |  |  |  |  |
+| Non-production surface inventory |  |  |  |  |
+| Production-equivalent protection on previews |  |  |  |  |
+| Synthetic data and credentials in non-production |  |  |  |  |
+| Separated preview and production secrets |  |  |  |  |
+| Preview deployment pruning and expiry |  |  |  |  |
+| Default hostname control |  |  |  |  |
+| Crawler and bot protection on non-production |  |  |  |  |
+| Rate limiting on every environment |  |  |  |  |
+| Security header and CSP parity |  |  |  |  |
+| Human-check hostname allowlists |  |  |  |  |
+| Database and data retention |  |  |  |  |
+| Legacy worker, function, and token removal |  |  |  |  |
+| CI workflow pinning and restricted Actions |  |  |  |  |
+| Branch protection |  |  |  |  |
+| Vulnerability alerts and private reporting |  |  |  |  |
+| Non-production verification record |  |  |  |  |
+
+## Non-production surface inventory
+
+| Surface | Type | Owner | Data class | Access control | Expiry or disposition |
+| --- | --- | --- | --- | --- | --- |
+|  | Staging / dev / QA / preview / default hostname / legacy worker / fallback |  | Synthetic / anonymized / production |  | Keep / redirect / authenticate / delete |
 
 ## Crawler policy
 
