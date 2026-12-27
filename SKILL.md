@@ -1,9 +1,9 @@
 ---
-name: ai-cybersecurity-checklist
+name: ai-cybersecurity-skill
 description: Audit an AI-built application for security and production readiness with item-by-item evidence, applicability decisions, severity, and remediation steps.
 ---
 
-# AI Cybersecurity Checklist
+# AI Cybersecurity Skill
 
 Audit the target application against `references/checklist.md`. Produce a report from `templates/audit-report.md`. Ground every status in evidence from the repository, deployed configuration, safe live checks, tests, logs, or operator records.
 

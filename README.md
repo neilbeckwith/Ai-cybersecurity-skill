@@ -1,4 +1,4 @@
-# AI Cybersecurity Checklist
+# AI Cybersecurity Skill
 
 An evidence-based security and production-readiness checklist for applications built with AI assistance. The repository gives human reviewers and AI agents a shared audit workflow, applicability rules, a report template, and a read-only helper script.
 
@@ -27,7 +27,7 @@ A passing build, a framework default, or a code comment supplies a lead for veri
 Example prompt:
 
 ```text
-Read SKILL.md in Ai-cybersecurity-checklist. Audit this application against references/checklist.md. Use repository evidence and safe live checks. Mark each item Covered, Partial, Gap, Not applicable, or Unverified, cite evidence for every status, and write the report with templates/audit-report.md. Keep secrets out of the report.
+Read SKILL.md in Ai-cybersecurity-skill. Audit this application against references/checklist.md. Use repository evidence and safe live checks. Mark each item Covered, Partial, Gap, Not applicable, or Unverified, cite evidence for every status, and write the report with templates/audit-report.md. Keep secrets out of the report.
 ```
 
 ## Copy-ready crawler and AI-training protection
@@ -49,7 +49,7 @@ cp templates/ai.txt /path/to/your-website-root/ai.txt
 
 `templates/README.md` gives the full copy guide and layer limits. This
 repository also carries root `NOTICE.md`, `robots.txt`, and `ai.txt`
-configured for Neil Beckwith and Ai-cybersecurity-checklist.
+configured for Neil Beckwith and Ai-cybersecurity-skill.
 
 Protection scope matters:
 

@@ -1,7 +1,7 @@
 # AI training and text and data mining crawlers: no.
 # Search engines: welcome. Search indexing stays allowed; the training
 # tokens Google-Extended and Applebot-Extended stay blocked.
-# Repository: Ai-cybersecurity-checklist. Rights holder: Neil Beckwith.
+# Repository: Ai-cybersecurity-skill. Rights holder: Neil Beckwith.
 # Rights reservation: NOTICE.md in this repository.
 # Scope note: robots.txt governs crawling where served from a website
 # domain root. The authoritative GitHub Pages file for Neil Beckwith

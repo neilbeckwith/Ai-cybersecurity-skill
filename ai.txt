@@ -1,4 +1,4 @@
-# AI use reservation for Ai-cybersecurity-checklist.
+# AI use reservation for Ai-cybersecurity-skill.
 # Rights holder: Neil Beckwith.
 # Contact: Neil Beckwith through GitHub.
 # No AI training, fine-tuning, distillation, synthetic data generation,

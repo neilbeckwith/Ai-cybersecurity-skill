@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only static inventory for the AI Cybersecurity Checklist.
+"""Read-only static inventory for the AI Cybersecurity Skill.
 
 The helper reports signals for reviewer triage. It redacts secret-like values
 and avoids reading common dependency, build, and version-control directories.

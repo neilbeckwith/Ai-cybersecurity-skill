@@ -1,5 +1,5 @@
-name: "ai_cybersecurity_checklist"
-title: "AI Cybersecurity Checklist"
+name: "ai_cybersecurity_skill"
+title: "AI Cybersecurity Skill"
 description: "Audit an AI-built application for security and production readiness with item-by-item evidence, applicability decisions, severity, and remediation steps."
 category: "Work and knowledge"
 include_in_prompt: false
