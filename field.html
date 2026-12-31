@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en-CA" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Network event-flow field — AI Cybersecurity Skill</title>
+<meta name="description" content="Interactive vector field of network event flow between internet edge, identity, endpoint, server, and operational-technology or laboratory zones, with alert triage load computed from operator variables.">
+<script>try{var t=localStorage.getItem("ai-cyber-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
+<style>
+:root{--bg:#ffffff;--surface:#f4f7f9;--card:#ffffff;--text:#17242e;--muted:#4d6070;--border:#cfdce4;--accent:#0b5f6e;--chip:#e6f0f3;--shadow:0 1px 4px rgba(20,50,70,.12);--field:#fbfdff}
+html[data-theme="dark"]{--bg:#0d151c;--surface:#14202a;--card:#16232f;--text:#e8f0f5;--muted:#a9bcc9;--border:#2c4252;--accent:#5fc4d4;--chip:#1d303e;--shadow:0 1px 4px rgba(0,0,0,.5);--field:#0f1a23}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1rem 3rem}
+header.top{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;padding:.9rem 0;border-bottom:1px solid var(--border)}
+.brand{font-weight:700}.brand span{color:var(--accent)}
+nav{margin-left:auto;display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+nav a,button.toggle,button.reset{color:var(--text);text-decoration:none;border:1px solid var(--border);background:var(--card);border-radius:999px;padding:.45rem .9rem;min-height:2.75rem;display:inline-flex;align-items:center;font:inherit;cursor:pointer}
+h1{font-size:clamp(1.5rem,4vw,2.2rem);line-height:1.18;margin:1.6rem 0 .4rem}
+.lede{color:var(--muted);max-width:46rem;margin:.2rem 0 1rem}
+.note{border-left:4px solid var(--accent);background:var(--surface);padding:.75rem 1rem;border-radius:0 .6rem .6rem 0;margin:1rem 0}
+.fieldbox{border:1px solid var(--border);border-radius:.9rem;background:var(--field);box-shadow:var(--shadow);overflow:hidden}
+#field{display:block;width:100%;height:560px;touch-action:none;cursor:grab}
+#field:active{cursor:grabbing}
+@media (max-width:640px){#field{height:640px}}
+.fieldbar{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;padding:.55rem .8rem;border-top:1px solid var(--border);background:var(--surface);font-size:.92rem;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:.45rem .9rem;margin:.8rem 0;font-size:.92rem;color:var(--muted)}
+.legend b{color:var(--text)} .sw{display:inline-block;width:.8rem;height:.8rem;border-radius:50%;vertical-align:-.08rem;margin-right:.3rem}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.8rem;margin:1rem 0}
+.ctl{background:var(--card);border:1px solid var(--border);border-radius:.8rem;padding:.9rem 1rem;box-shadow:var(--shadow)}
+.ctl label{font-weight:650;display:block}.ctl .val{color:var(--accent);font-weight:700}
+.ctl input[type=range]{width:100%;min-height:2.75rem;accent-color:var(--accent)}
+.ctl p{margin:.2rem 0 0;color:var(--muted);font-size:.92rem}
+.layers{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.8rem;margin:1rem 0}
+.layer{background:var(--card);border:1px solid var(--border);border-radius:.8rem;padding:.9rem 1rem}
+.layer label{font-weight:700;display:flex;gap:.55rem;align-items:center;min-height:2.75rem;cursor:pointer}
+.layer input{width:1.3rem;height:1.3rem;accent-color:var(--accent)}
+.layer p{margin:.2rem 0;color:var(--muted);font-size:.94rem}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem;margin:1rem 0}
+.tile{background:var(--card);border:1px solid var(--border);border-radius:.8rem;padding:1rem;box-shadow:var(--shadow)}
+.tile span{color:var(--muted);font-size:.92rem;display:block}.tile b{font-size:1.55rem;display:block;margin:.15rem 0}
+.queue{height:1rem;border:1px solid var(--border);border-radius:999px;overflow:hidden;background:var(--surface);margin:.4rem 0}
+.queue i{display:block;height:100%;background:var(--accent);width:0%}
+.popup{border:1px solid var(--border);border-radius:.8rem;background:var(--surface);padding:1rem;margin:1rem 0}
+.popup h2{margin:.1rem 0 .3rem;font-size:1.2rem}.popup p{margin:.35rem 0;color:var(--muted)}.popup strong{color:var(--text)}
+.chip{display:inline-block;background:var(--chip);border:1px solid var(--border);border-radius:999px;padding:.15rem .65rem;font-size:.88rem;margin-right:.35rem}
+details{border:1px solid var(--border);border-radius:.8rem;background:var(--surface);padding:.4rem 1rem;margin:.7rem 0}
+summary{font-weight:650;cursor:pointer;min-height:2.75rem;display:flex;align-items:center;color:var(--accent)}
+details p,details li{color:var(--muted)}details strong{color:var(--text)}
+code{background:var(--chip);padding:.05rem .35rem;border-radius:.3rem}
+footer{border-top:1px solid var(--border);margin-top:2.5rem;padding-top:1rem;color:var(--muted);font-size:.92rem}
+a{color:var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="brand">AI Cybersecurity <span>Skill</span></div>
+  <nav aria-label="Site">
+    <a href="index.html">Landing</a>
+    <a href="https://github.com/neilbeckwith/Ai-cybersecurity-skill">Repository</a>
+    <button class="toggle" id="theme-toggle" type="button" aria-pressed="false">Night</button>
+  </nav>
+</header>
+
+<main>
+<h1>Network event-flow field</h1>
+<p class="lede">Event streams move between internet edge, identity, endpoints, servers, and operational-technology or laboratory systems. Alert entities collect in the triage queue.</p>
+<p>Drag to pan. Pinch or scroll to zoom. Tap a node or a ringed alert entity. Double-tap resets the view.</p>
+
+<div class="fieldbox">
+  <canvas id="field" tabindex="0" role="img" aria-label="Vector field of network event flow between security zones. Use arrow keys to cycle nodes and alert entities, Enter to open details, plus and minus to zoom, zero to reset."></canvas>
+  <div class="fieldbar">
+    <span id="view-state">Zoom 1.0×</span>
+    <button class="reset" id="reset-view" type="button">Reset view</button>
+    <span>Illustrative model. Human approval governs containment.</span>
+  </div>
+</div>
+
+<div class="legend" aria-label="Legend">
+  <span><i class="sw" style="background:#0b5f6e"></i><b>Core flow</b> sampled events</span>
+  <span><i class="sw" style="background:#7c3aed"></i><b>Biological</b> people and identity</span>
+  <span><i class="sw" style="background:#b45309"></i><b>Physical</b> facility and devices</span>
+  <span><i class="sw" style="background:#15803d"></i><b>Chemical</b> process telemetry</span>
+  <span><b>Arrow tail</b> direction and relative rate</span>
+  <span><b>Ring</b> alert entity, tap for detail</span>
+  <span><b>Badge</b> stale-patch device groups</span>
+  <span><b>Particle count</b> log-scaled sample, units in readout</span>
+</div>
+
+<section class="popup" id="popup" aria-live="polite">
+  <span class="chip" id="pop-zone">Zone</span><span class="chip" id="pop-layer">Layer</span>
+  <h2 id="pop-title">Alert triage queue</h2>
+  <p id="pop-body"></p>
+  <p><strong>Check:</strong> <span id="pop-check"></span></p>
+  <p><strong>Human decision:</strong> <span id="pop-human"></span></p>
+</section>
+
+<h2>Essential variables</h2>
+<div class="layers">
+  <section class="layer">
+    <label><input type="checkbox" id="layer-bio" checked> Biological — people and identity behaviour</label>
+    <p>Phishing reports, credential misuse, failed-login bursts. Subtotal: <strong id="sub-bio">—</strong> alerts/day.</p>
+  </section>
+  <section class="layer">
+    <label><input type="checkbox" id="layer-phys" checked> Physical — facility and device layer</label>
+    <p>Operational-technology sensors, medical and laboratory devices, physical access. Subtotal: <strong id="sub-phys">—</strong> alerts/day.</p>
+  </section>
+  <section class="layer">
+    <label><input type="checkbox" id="layer-chem" checked> Chemical — process and environmental alarms</label>
+    <p>Chemical storage and process telemetry anomalies. Subtotal: <strong id="sub-chem">—</strong> alerts/day.</p>
+  </section>
+</div>
+<p>Core network flow stays visible. Layer toggles add or remove each essential-variable stream and its alert subtotal from the readout.</p>
+
+<h2>Operator variables</h2>
+<div class="controls">
+  <section class="ctl">
+    <label for="events">Event rate: <span class="val" id="events-v"></span></label>
+    <input type="range" id="events" min="1000" max="200000" step="1000" value="20000">
+    <p>Security-relevant events per day across all zones, events/day.</p>
+  </section>
+  <section class="ctl">
+    <label for="failed">Failed-login ratio: <span class="val" id="failed-v"></span></label>
+    <input type="range" id="failed" min="0.1" max="10" step="0.1" value="1.5">
+    <p>Failed logins as a percentage of all events, %.</p>
+  </section>
+  <section class="ctl">
+    <label for="egress">Egress volume: <span class="val" id="egress-v"></span></label>
+    <input type="range" id="egress" min="1" max="500" step="1" value="40">
+    <p>Outbound data leaving the edge, gigabytes per day, GB/day.</p>
+  </section>
+  <section class="ctl">
+    <label for="patch">Patch latency: <span class="val" id="patch-v"></span></label>
+    <input type="range" id="patch" min="1" max="90" step="1" value="21">
+    <p>Median days from patch release to deployment, days.</p>
+  </section>
+</div>
+
+<h2>Live readout, illustrative model</h2>
+<div class="tiles">
+  <section class="tile"><span>Alerts</span><b id="out-alerts">—</b><span id="out-alerts-den">alerts/day</span></section>
+  <section class="tile"><span>Triage load</span><b id="out-triage">—</b><span>hours/day at 12 minutes per alert</span></section>
+  <section class="tile"><span>Queue pressure, one analyst</span><b id="out-queue">—</b><span>of 6.0 productive triage hours/day</span><div class="queue" aria-hidden="true"><i id="queue-bar"></i></div></section>
+  <section class="tile"><span>Risk band</span><b id="out-risk">—</b><span id="out-risk-score">score — of 100</span></section>
+</div>
+<p class="note"><strong>Human approval for containment.</strong> The model ranks queue pressure for planning. A named person approves account lockout, device isolation, egress blocking, and process shutdown, with clinical, laboratory, or production safety weighed first.</p>
+
+<details>
+<summary>Math shown: readout equations and assumptions</summary>
+<p>Variables: <code>E</code> events/day, <code>f</code> failed-login fraction, <code>G</code> egress GB/day, <code>P</code> patch latency in days. Coefficients are illustrative planning assumptions, stated here so an operator can replace each coefficient with a measured rate from local logs.</p>
+<ul>
+  <li>Core alerts/day = 0.00045 × E + G ÷ 30.</li>
+  <li>Biological alerts/day = 0.03 × E × f, reading as 3% of failed logins clustering into one alert each.</li>
+  <li>Physical alerts/day = P ÷ 6 + 0.00008 × E.</li>
+  <li>Chemical alerts/day = 0.00006 × E + P ÷ 30.</li>
+  <li>Total alerts/day sums core plus each enabled layer. Alerts per 1,000 events = total ÷ E × 1,000.</li>
+  <li>Triage hours/day = total alerts × 12 minutes ÷ 60. Queue pressure = triage hours ÷ 6.0 hours for one analyst.</li>
+  <li>Risk score = 30 × min(f ÷ 0.05, 1) + 25 × min(G ÷ 250, 1) + 25 × min(P ÷ 60, 1) + 20 × min(queue pressure, 1.5) ÷ 1.5.</li>
+  <li>Risk bands: under 25 Low, 25 to 49 Moderate, 50 to 74 Elevated, 75 and above High.</li>
+  <li>Particle count = 40 + 60 × log<sub>10</sub>(E ÷ 1,000), a log-scaled sample of the event stream. One particle represents a sampled share of events, with the share stated by the event-rate slider.</li>
+</ul>
+<p>Worked check at defaults, E = 20,000, f = 1.5%, G = 40, P = 21, all layers on: core 10.3, biological 9.0, physical 5.1, chemical 1.9, total 26.3 alerts/day, triage 5.3 hours/day, queue pressure 88%, risk score 33, Moderate.</p>
+</details>
+
+<details>
+<summary>Reading the zones</summary>
+<p>Segmentation carries the defensive value in the layout. Identity checks gate endpoint and server access, operational-technology and laboratory systems sit behind server-mediated paths, and egress leaves through the edge where volume and destination stay visible.</p>
+<p>Alert flow runs toward the triage queue from every zone. Queue pressure, rather than raw event count, sets staffing need for a small team.</p>
+</details>
+
+<details>
+<summary>Sources</summary>
+<p>Framework names and versions verified December 2026. Zone and queue vocabulary follows the Detect and Respond outcomes in Pascoe et al. (2024), with safeguard grouping in the style of the Center for Internet Security (2024).</p>
+<ul>
+  <li>Center for Internet Security. (2024). <em>CIS Critical Security Controls</em> (Version 8.1). <a href="https://www.cisecurity.org/insights/blog/ongoing-evolution-cis-critical-security-controls">cisecurity.org</a></li>
+  <li>Pascoe, C., Quinn, S., &amp; Scarfone, K. (2024). <em>The NIST Cybersecurity Framework (CSF) 2.0</em> (NIST CSWP 29). National Institute of Standards and Technology. <a href="https://doi.org/10.6028/NIST.CSWP.29">https://doi.org/10.6028/NIST.CSWP.29</a></li>
+</ul>
+</details>
+</main>
+
+<footer>
+<p>AI training and text and data mining require prior written permission from Neil Beckwith.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var themeBtn=document.getElementById("theme-toggle");
+function syncTheme(){var dark=document.documentElement.dataset.theme==="dark";themeBtn.textContent=dark?"Day":"Night";themeBtn.setAttribute("aria-pressed",dark?"true":"false");}
+themeBtn.addEventListener("click",function(){var next=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=next;try{localStorage.setItem("ai-cyber-theme",next);}catch(e){}syncTheme();draw();});
+syncTheme();
+
+var canvas=document.getElementById("field"),ctx=canvas.getContext("2d");
+var W=0,H=0,narrow=false,view={s:1,x:0,y:0},tick=0,visible=true;
+var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+var zones=[
+ {id:"edge",label:"Internet edge",x:18,w:164,ny:14,nh:150},
+ {id:"identity",label:"Identity",x:202,w:164,ny:178,nh:150},
+ {id:"endpoints",label:"Endpoints",x:386,w:184,ny:342,nh:170},
+ {id:"servers",label:"Servers",x:590,w:184,ny:526,nh:170},
+ {id:"ot",labelN:"OT sensors",label:"OT / lab systems",x:794,w:188,ny:710,nh:180}
+];
+/* node: wide x,y centre; narrow nx,ny centre in a 640x1020 world */
+var nodes=[
+ {id:"fw",labelN:"Firewall",label:"Firewall and\nreverse proxy",zone:"Internet edge",layer:"Core",x:100,y:150,nx:150,ny:95,body:"Inbound requests and outbound egress cross the edge. Volume, destination, and TLS posture stay visible here.",check:"HTTPS redirect, HSTS, certificate renewal, egress allowlist, rate limits.",human:"A person approves egress blocks and rule changes."},
+ {id:"mail",labelN:"Email\ngateway",label:"Email and\nweb gateway",zone:"Internet edge",layer:"Biological",x:100,y:330,nx:490,ny:95,body:"Messages and links reach people through the gateway. Reports from staff feed the triage queue.",check:"Filtering coverage, report button, detonation results, takedown path.",human:"A person approves mailbox-wide message removal."},
+ {id:"vpn",labelN:"VPN",label:"VPN and\nremote access",zone:"Internet edge",layer:"Biological",x:100,y:500,nx:320,ny:95,body:"Remote sessions enter through authenticated access. Credential misuse shows here first.",check:"Multifactor coverage, device checks, session expiry, dormant accounts.",human:"A person approves account lockout and session revocation."},
+ {id:"idp",labelN:"IdP + MFA",label:"Identity provider\nand MFA",zone:"Identity",layer:"Biological",x:284,y:175,nx:170,ny:255,body:"Authentication decisions concentrate at the identity provider. Failed-login clusters signal guessing or misuse.",check:"MFA enrolment, recovery protection, rate limiting, lockout policy.",human:"A person approves lockout thresholds and recovery overrides."},
+ {id:"dir",labelN:"Directory",label:"Directory\nand roles",zone:"Identity",layer:"Core",x:284,y:385,nx:470,ny:255,body:"Roles map people and service accounts to permissions. Least privilege limits blast radius.",check:"Role matrix, administrator review, privilege-change log, service accounts.",human:"A person approves privilege grants."},
+ {id:"ws",labelN:"Workstations",label:"Workstations",zone:"Endpoints",layer:"Core",x:478,y:140,nx:130,ny:425,body:"Daily work happens on workstations. Endpoint detection reports process, file, and network behaviour.",check:"EDR coverage, patch state, disk encryption, local administrator rights.",human:"A person approves device isolation."},
+ {id:"mob",labelN:"Mobile / BYOD",label:"Mobile and\nBYOD",zone:"Endpoints",layer:"Core",x:478,y:320,nx:320,ny:425,body:"Phones and personal devices reach mail and applications. Managed posture varies by device.",check:"Enrolment, OS version floor, conditional access, wipe path.",human:"A person approves access removal and wipe."},
+ {id:"shared",labelN:"Shared PCs",label:"Shared clinic\nand lab PCs",zone:"Endpoints",layer:"Physical",x:478,y:500,nx:510,ny:425,body:"Shared machines serve shifts and benches. Fast user switching and shared accounts weaken attribution.",check:"Per-person sign-in, session timeout, removable-media policy, patch window.",human:"A person approves downtime for patching shared machines."},
+ {id:"app",labelN:"App / API\nservers",label:"Application\nand API servers",zone:"Servers",layer:"Core",x:682,y:145,nx:130,ny:610,body:"Applications enforce authorization server-side on every route. Logs record who did what.",check:"Server-side authorization, input validation, dependency scanning, logging.",human:"A person approves production changes and rollback."},
+ {id:"db",labelN:"Database",label:"Database\nand backups",zone:"Servers",layer:"Core",x:682,y:330,nx:320,ny:610,body:"Records concentrate in databases and backups. Tested restore sets recovery confidence.",check:"Least-privilege accounts, encryption, backup isolation, restore test.",human:"A person approves restore and data deletion."},
+ {id:"files",labelN:"Records / files",label:"Records and\nfile services",zone:"Servers",layer:"Core",x:682,y:505,nx:510,ny:610,body:"Shared records and files move between teams. Egress spikes often start with bulk reads here.",check:"Share permissions, bulk-download alerts, retention, version history.",human:"A person approves access revocation for bulk reads."},
+ {id:"devices",labelN:"Lab / medical\ndevices",label:"Lab analyzers\nand medical devices",zone:"OT / lab systems",layer:"Physical",x:888,y:140,nx:130,ny:800,body:"Analyzers and medical devices run long lifecycles with vendor constraints. Segmentation compensates for slow patching.",check:"Asset inventory, network segment, vendor access path, compensating controls.",human:"Clinical or laboratory leadership approves device downtime."},
+ {id:"ot",label:"OT sensors\nand controllers",zone:"OT / lab systems",layer:"Physical",x:888,y:330,nx:320,ny:800,body:"Sensors and controllers report process state and accept commands. Physical access and logic changes carry safety weight.",check:"Segmentation, logic-change log, physical access log, sensor plausibility.",human:"Operations leadership approves process shutdown."},
+ {id:"chem",labelN:"Chemical\ntelemetry",label:"Chemical storage\ntelemetry",zone:"OT / lab systems",layer:"Chemical",x:888,y:505,nx:510,ny:800,body:"Storage telemetry tracks level, temperature, and ventilation state. Drift and alarm patterns need process context.",check:"Sensor calibration, alarm thresholds, ventilation interlocks, escalation roster.",human:"A responsible person approves alarm response and area entry."},
+ {id:"triage",labelN:"Triage queue",label:"Alert triage\nqueue",zone:"Operations",layer:"Core",x:500,y:600,nx:320,ny:955,body:"Alerts from every zone collect here for human triage. Queue pressure sets staffing need.",check:"Severity order, ageing alerts, handover notes, escalation path.",human:"A person decides containment for every alert."}
+];
+var nodeById={};nodes.forEach(function(n){nodeById[n.id]=n;});
+var edges=[
+ ["fw","idp","core"],["mail","idp","bio"],["vpn","idp","bio"],["fw","ws","core"],["mail","ws","bio"],
+ ["idp","ws","bio"],["idp","app","bio"],["dir","app","core"],["dir","db","core"],
+ ["ws","app","core"],["mob","app","core"],["shared","app","phys"],["ws","files","core"],
+ ["app","db","core"],["app","files","core"],["app","devices","phys"],["app","ot","phys"],
+ ["ot","chem","chem"],["devices","db","phys"],["chem","app","chem"],["files","fw","egress"],
+ ["app","fw","egress"],["ws","triage","alert"],["idp","triage","alert"],["app","triage","alert"],
+ ["ot","triage","alert"],["chem","triage","alert"],["mail","triage","alert"]
+];
+var alerts=[
+ {id:"a-phish",labelN:"Phishing",label:"Phishing report",anchor:"mail",dx:70,dy:-55,layer:"bio",zone:"Internet edge",body:"A staff member reported a suspicious message. One report can expose a campaign reaching many mailboxes.",check:"Message headers, recipient list, link and attachment verdicts, clicks recorded.",human:"A person approves mailbox-wide removal and password resets."},
+ {id:"a-fail",labelN:"Failed logins",label:"Failed-login burst",anchor:"idp",dx:35,dy:-88,layer:"bio",zone:"Identity",body:"Failed logins cluster on a small set of accounts. The failed-login ratio slider drives this stream.",check:"Source addresses, account list, MFA prompts, success after failures.",human:"A person approves lockout and forced reset."},
+ {id:"a-cred",labelN:"Credential",label:"Credential misuse",anchor:"vpn",dx:70,dy:45,layer:"bio",zone:"Internet edge",body:"A valid credential signs in from an unusual place or hour. Behaviour, rather than the password, raises the alert.",check:"Sign-in history, device identity, session actions, token reuse.",human:"A person approves session revocation."},
+ {id:"a-egress",labelN:"Egress",label:"Egress spike",anchor:"fw",dx:75,dy:55,layer:"core",zone:"Internet edge",body:"Outbound volume rises past the usual pattern. The egress slider sets particle size on this path.",check:"Destination, account, data class, scheduled backup or sync job.",human:"A person approves egress blocking."},
+ {id:"a-patch",labelN:"Unpatched",label:"Unpatched endpoint",anchor:"ws",dx:80,dy:-45,layer:"core",zone:"Endpoints",body:"A workstation runs past the patch window. Patch latency sets stale-device badges across the field.",check:"Missing updates, exposure, compensating controls, reboot window.",human:"A person approves forced reboot timing."},
+ {id:"a-access",labelN:"Access",label:"Physical access anomaly",anchor:"ot",dx:-85,dy:-60,layer:"phys",zone:"OT / lab systems",body:"A door or cabinet opens outside the expected roster. Physical and digital logs corroborate each other.",check:"Badge log, camera retention, work order, controller change log.",human:"A person approves area lockdown and escort rules."},
+ {id:"a-device",labelN:"Device",label:"Device anomaly",anchor:"devices",dx:-80,dy:55,layer:"phys",zone:"OT / lab systems",body:"An analyzer or medical device changes behaviour or drops offline. Patient and sample safety come first.",check:"Device log, segment traffic, vendor session, clinical impact.",human:"Clinical or laboratory leadership approves isolation."},
+ {id:"a-chem",labelN:"Chemical",label:"Chemical telemetry anomaly",anchor:"chem",dx:-25,dy:-78,layer:"chem",zone:"OT / lab systems",body:"Storage level, temperature, or ventilation telemetry leaves its expected band. Process context separates sensor drift from a real event.",check:"Calibration state, redundant sensor, ventilation interlock, recent deliveries.",human:"A responsible person approves area entry and alarm response."},
+ {id:"a-drift",labelN:"Drift",label:"Process alarm drift",anchor:"ot",dx:60,dy:70,layer:"chem",zone:"OT / lab systems",body:"Process alarms trend upward across shifts. Drift can signal sensor ageing, fouling, or a developing process fault.",check:"Alarm history, maintenance record, setpoint changes, operator notes.",human:"Operations leadership approves setpoint changes."}
+];
+var layerOn={bio:true,phys:true,chem:true};
+var colors={core:"#0b5f6e",bio:"#7c3aed",phys:"#b45309",chem:"#15803d",egress:"#0b5f6e",alert:"#c2410c"};
+var darkColors={core:"#5fc4d4",bio:"#c4b5fd",phys:"#fbbf24",chem:"#86efac",egress:"#5fc4d4",alert:"#fdba74"};
+
+function hash(n){var x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x);}
+function world(){return narrow?{w:640,h:1020}:{w:1000,h:640};}
+function pos(n){return narrow?{x:n.nx,y:n.ny}:{x:n.x,y:n.y};}
+function fit(){var wd=world();return Math.min(W/wd.w,H/wd.h);}
+function origin(){var wd=world(),f=fit();return{x:(W-wd.w*f)/2,y:(H-wd.h*f)/2,f:f};}
+function toScreen(p){var o=origin();return{x:view.x+(o.x+p.x*o.f)*view.s,y:view.y+(o.y+p.y*o.f)*view.s};}
+function toWorld(sx,sy){var o=origin();return{x:((sx-view.x)/view.s-o.x)/o.f,y:((sy-view.y)/view.s-o.y)/o.f};}
+
+var particles=[];
+function buildParticles(count){
+  particles=[];
+  var usable=edges.filter(function(e){return e[2]==="core"||e[2]==="egress"||e[2]==="alert"||layerOn[e[2]];});
+  for(var i=0;i<count;i++){
+    var e=usable[Math.floor(hash(i+1)*usable.length)%usable.length];
+    particles.push({e:e,t:hash(i+40),speed:.55+hash(i+80)*.9,off:(hash(i+120)-.5)*26,seed:i});
+  }
+}
+function curvePoint(a,b,off,t){
+  var mx=(a.x+b.x)/2,my=(a.y+b.y)/2,dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1;
+  var cx=mx-dy/len*off,cy=my+dx/len*off,u=1-t;
+  return{x:u*u*a.x+2*u*t*cx+t*t*b.x,y:u*u*a.y+2*u*t*cy+t*t*b.y,
+         vx:2*u*(cx-a.x)+2*t*(b.x-cx),vy:2*u*(cy-a.y)+2*t*(b.y-cy)};
+}
+function sliderVals(){
+  return{E:+document.getElementById("events").value,
+         f:+document.getElementById("failed").value/100,
+         G:+document.getElementById("egress").value,
+         P:+document.getElementById("patch").value};
+}
+function fmt(x,d){return x.toLocaleString("en-CA",{minimumFractionDigits:d,maximumFractionDigits:d});}
+
+function draw(){
+  if(!W)return;
+  var dark=document.documentElement.dataset.theme==="dark";
+  var pal=dark?darkColors:colors;
+  var ink=dark?"#e8f0f5":"#17242e",muted=dark?"#a9bcc9":"#4d6070";
+  var zoneFill=dark?"rgba(95,196,212,.06)":"rgba(11,95,110,.05)";
+  var zoneLine=dark?"#2c4252":"#cfdce4";
+  var nodeFill=dark?"#16232f":"#ffffff";
+  var v=sliderVals();
+  ctx.clearRect(0,0,W,H);
+  var wd=world();
+  /* zones */
+  zones.forEach(function(z){
+    var a,b;
+    if(narrow){a=toScreen({x:14,y:z.ny});b=toScreen({x:626,y:z.ny+z.nh});}
+    else{a=toScreen({x:z.x,y:26});b=toScreen({x:z.x+z.w,y:548});}
+    ctx.fillStyle=zoneFill;ctx.strokeStyle=zoneLine;ctx.lineWidth=1;
+    ctx.beginPath();ctx.roundRect(a.x,a.y,b.x-a.x,b.y-a.y,12);ctx.fill();ctx.stroke();
+    ctx.fillStyle=muted;ctx.font="700 12px system-ui";ctx.textAlign="left";
+    ctx.fillText(z.label.toUpperCase(),a.x+10,a.y+20);
+  });
+  /* edges */
+  edges.forEach(function(e){
+    if(!(e[2]==="core"||e[2]==="egress"||e[2]==="alert"||layerOn[e[2]]))return;
+    var a=pos(nodeById[e[0]]),b=pos(nodeById[e[1]]);
+    ctx.strokeStyle=pal[e[2]];ctx.globalAlpha=e[2]==="alert"?.28:.20;ctx.lineWidth=1.4;
+    ctx.setLineDash(e[2]==="alert"?[5,5]:[]);
+    ctx.beginPath();
+    for(var i=0;i<=24;i++){var p=toScreen(curvePoint(a,b,18,i/24));if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);}
+    ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
+  });
+  /* particles with vector tails */
+  var speedScale=.6+Math.sqrt(v.E/20000)*.7;
+  particles.forEach(function(pt){
+    var kind=pt.e[2];
+    if(!(kind==="core"||kind==="egress"||kind==="alert"||layerOn[kind]))return;
+    var a=pos(nodeById[pt.e[0]]),b=pos(nodeById[pt.e[1]]);
+    var t=reduced?pt.t:(pt.t+tick*.0016*pt.speed*speedScale)%1;
+    var cp=curvePoint(a,b,18+pt.off*.4,t),sp=toScreen(cp);
+    var vl=Math.hypot(cp.vx,cp.vy)||1,ux=cp.vx/vl,uy=cp.vy/vl;
+    var r=kind==="egress"?2.2+Math.min(3.4,v.G/90):2.4;
+    var tail=7+pt.speed*7*speedScale;
+    ctx.strokeStyle=pal[kind];ctx.lineWidth=1.6;ctx.globalAlpha=.75;
+    ctx.beginPath();ctx.moveTo(sp.x-ux*tail,sp.y-uy*tail);ctx.lineTo(sp.x,sp.y);ctx.stroke();
+    ctx.globalAlpha=1;ctx.fillStyle=pal[kind];
+    ctx.beginPath();ctx.arc(sp.x,sp.y,r,0,Math.PI*2);ctx.fill();
+    /* chevron head */
+    ctx.strokeStyle=pal[kind];ctx.lineWidth=1.6;ctx.beginPath();
+    ctx.moveTo(sp.x-ux*7-uy*4,sp.y-uy*7+ux*4);ctx.lineTo(sp.x+ux*3,sp.y+uy*3);ctx.lineTo(sp.x-ux*7+uy*4,sp.y-uy*7-ux*4);ctx.stroke();
+  });
+  /* nodes */
+  var stale=Math.round(v.P/10);
+  nodes.forEach(function(n){
+    var p=toScreen(pos(n)),nw=(narrow?150:132)*origin().f*view.s,nh=54*origin().f*view.s;
+    nw=Math.max(nw,74);nh=Math.max(nh,40);
+    ctx.fillStyle=nodeFill;ctx.strokeStyle=selectedId===n.id?pal.core:zoneLine;ctx.lineWidth=selectedId===n.id?2.4:1.3;
+    ctx.beginPath();ctx.roundRect(p.x-nw/2,p.y-nh/2,nw,nh,10);ctx.fill();ctx.stroke();
+    ctx.fillStyle=ink;ctx.font="600 "+(narrow?10:11.5)+"px system-ui";ctx.textAlign="center";
+    var lines=(narrow&&n.labelN?n.labelN:n.label).split("\n");
+    lines.forEach(function(line,i){ctx.fillText(line,p.x,p.y+(i-(lines.length-1)/2)*14+4);});
+    if(stale>0&&(n.id==="ws"||n.id==="shared"||n.id==="devices"||n.id==="ot")){
+      ctx.fillStyle=pal.phys;ctx.beginPath();ctx.arc(p.x+nw/2-4,p.y-nh/2+4,10,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle=dark?"#1a1206":"#ffffff";ctx.font="700 10px system-ui";ctx.fillText(String(stale),p.x+nw/2-4,p.y-nh/2+7.5);
+    }
+  });
+  /* alert entities */
+  alerts.forEach(function(al){
+    if(al.layer!=="core"&&!layerOn[al.layer])return;
+    var anchor=pos(nodeById[al.anchor]);
+    var k=narrow?.45:1;var p=toScreen({x:anchor.x+al.dx*k,y:anchor.y+al.dy*k});
+    var pulse=reduced?0:Math.sin(tick*.06+al.dx)*2;
+    ctx.strokeStyle=pal[al.layer];ctx.lineWidth=selectedId===al.id?3:2;
+    ctx.beginPath();ctx.arc(p.x,p.y,11+pulse*.4,0,Math.PI*2);ctx.stroke();
+    ctx.fillStyle=pal[al.layer];ctx.beginPath();ctx.arc(p.x,p.y,4.5,0,Math.PI*2);ctx.fill();
+    if(narrow&&view.s<1.15){al._sx=p.x;al._sy=p.y;return;}
+    ctx.font="700 11px system-ui";ctx.textAlign="center";
+    var label=narrow&&al.labelN?al.labelN:al.label,tw=ctx.measureText(label).width;p.x=Math.max(tw/2+8,Math.min(W-tw/2-8,p.x));
+    ctx.fillStyle=dark?"rgba(13,21,28,.85)":"rgba(255,255,255,.88)";
+    ctx.beginPath();ctx.roundRect(p.x-tw/2-5,p.y+13,tw+10,17,6);ctx.fill();
+    ctx.fillStyle=ink;ctx.fillText(label,p.x,p.y+25.5);
+    al._sx=p.x;al._sy=p.y;
+  });
+  document.getElementById("view-state").textContent="Zoom "+view.s.toFixed(1)+"× · "+particles.length+" sampled particles · "+fmt(v.E,0)+" events/day";
+}
+
+var selectedId="triage",selectables=nodes.concat(alerts),selIndex=nodes.length-1;
+function show(item){
+  selectedId=item.id;
+  document.getElementById("pop-zone").textContent=item.zone;
+  document.getElementById("pop-layer").textContent=item.layer==="bio"?"Biological":item.layer==="phys"?"Physical":item.layer==="chem"?"Chemical":item.layer;
+  document.getElementById("pop-title").textContent=item.label.replace(/\n/g," ");
+  document.getElementById("pop-body").textContent=item.body;
+  document.getElementById("pop-check").textContent=item.check;
+  document.getElementById("pop-human").textContent=item.human;
+  draw();
+}
+function pick(sx,sy){
+  var best=null,bd=1e18;
+  alerts.forEach(function(al){
+    if(al.layer!=="core"&&!layerOn[al.layer])return;
+    if(al._sx===undefined)return;
+    var d=Math.hypot(al._sx-sx,al._sy-sy);if(d<bd){bd=d;best=al;}
+  });
+  if(best&&bd<=34){selIndex=selectables.indexOf(best);show(best);return;}
+  best=null;bd=1e18;
+  nodes.forEach(function(n){var p=toScreen(pos(n));var d=Math.hypot(p.x-sx,p.y-sy);if(d<bd){bd=d;best=n;}});
+  if(best&&bd<=86){selIndex=selectables.indexOf(best);show(best);}
+}
+
+/* interaction: drag pan, pinch and wheel zoom, tap pick, double-tap reset */
+var pointers=new Map(),gesture=null,lastTap=0;
+function cpos(e){var r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
+function clampView(){view.s=Math.max(1,Math.min(3.5,view.s));if(view.s===1){view.x=0;view.y=0;}view.x=Math.max(-W*.8,Math.min(W*.8,view.x));view.y=Math.max(-H*.8,Math.min(H*.8,view.y));}
+function zoomAt(cx,cy,factor){var ns=Math.max(1,Math.min(3.5,view.s*factor));view.x=cx-(cx-view.x)*(ns/view.s);view.y=cy-(cy-view.y)*(ns/view.s);view.s=ns;clampView();draw();}
+canvas.addEventListener("pointerdown",function(e){
+  try{canvas.setPointerCapture(e.pointerId);}catch(_){}
+  var p=cpos(e);pointers.set(e.pointerId,p);
+  if(pointers.size===1)gesture={type:"maybe-tap",start:p,last:p,moved:0};
+  else if(pointers.size===2){var pts=Array.from(pointers.values());gesture={type:"pinch",dist:Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y),mid:{x:(pts[0].x+pts[1].x)/2,y:(pts[0].y+pts[1].y)/2}};}
+});
+canvas.addEventListener("pointermove",function(e){
+  if(!pointers.has(e.pointerId))return;
+  var p=cpos(e);pointers.set(e.pointerId,p);
+  if(pointers.size===2&&gesture&&gesture.type==="pinch"){
+    var pts=Array.from(pointers.values()),d=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y),mid={x:(pts[0].x+pts[1].x)/2,y:(pts[0].y+pts[1].y)/2};
+    view.x+=mid.x-gesture.mid.x;view.y+=mid.y-gesture.mid.y;zoomAt(mid.x,mid.y,d/gesture.dist);gesture.dist=d;gesture.mid=mid;
+  }else if(pointers.size===1&&gesture){
+    var dx=p.x-gesture.last.x,dy=p.y-gesture.last.y;gesture.moved+=Math.abs(dx)+Math.abs(dy);
+    if(gesture.moved>9){gesture.type="pan";view.x+=dx;view.y+=dy;clampView();draw();}
+    gesture.last=p;
+  }
+});
+function endPointer(e){
+  var wasTap=gesture&&gesture.type==="maybe-tap"&&pointers.size===1,p=cpos(e);
+  pointers.delete(e.pointerId);
+  if(wasTap){
+    var now=Date.now();
+    if(now-lastTap<330){view={s:1,x:0,y:0};draw();lastTap=0;}
+    else{lastTap=now;pick(p.x,p.y);}
+  }
+  if(pointers.size===0)gesture=null;
+  else if(pointers.size===1){var only=Array.from(pointers.values())[0];gesture={type:"pan",start:only,last:only,moved:99};}
+}
+canvas.addEventListener("pointerup",endPointer);
+canvas.addEventListener("pointercancel",endPointer);
+canvas.addEventListener("wheel",function(e){e.preventDefault();var p=cpos(e);zoomAt(p.x,p.y,Math.exp(-e.deltaY*.0016));},{passive:false});
+canvas.addEventListener("dblclick",function(e){e.preventDefault();view={s:1,x:0,y:0};draw();});
+document.getElementById("reset-view").addEventListener("click",function(){view={s:1,x:0,y:0};draw();});
+canvas.addEventListener("keydown",function(e){
+  if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();selIndex=(selIndex+(e.key==="ArrowRight"?1:selectables.length-1))%selectables.length;show(selectables[selIndex]);}
+  else if(e.key==="Enter"){e.preventDefault();show(selectables[selIndex]);}
+  else if(e.key==="+"||e.key==="="){e.preventDefault();zoomAt(W/2,H/2,1.2);}
+  else if(e.key==="-"){e.preventDefault();zoomAt(W/2,H/2,1/1.2);}
+  else if(e.key==="0"){e.preventDefault();view={s:1,x:0,y:0};draw();}
+});
+
+function update(){
+  var v=sliderVals();
+  layerOn.bio=document.getElementById("layer-bio").checked;
+  layerOn.phys=document.getElementById("layer-phys").checked;
+  layerOn.chem=document.getElementById("layer-chem").checked;
+  document.getElementById("events-v").textContent=fmt(v.E,0)+" events/day";
+  document.getElementById("failed-v").textContent=fmt(v.f*100,1)+"%";
+  document.getElementById("egress-v").textContent=fmt(v.G,0)+" GB/day";
+  document.getElementById("patch-v").textContent=fmt(v.P,0)+" days";
+  var core=.00045*v.E+v.G/30;
+  var bio=.03*v.E*v.f;
+  var phys=v.P/6+.00008*v.E;
+  var chem=.00006*v.E+v.P/30;
+  var total=core+(layerOn.bio?bio:0)+(layerOn.phys?phys:0)+(layerOn.chem?chem:0);
+  var triage=total*12/60,queue=triage/6;
+  var score=30*Math.min(v.f/.05,1)+25*Math.min(v.G/250,1)+25*Math.min(v.P/60,1)+20*Math.min(queue,1.5)/1.5;
+  var band=score<25?"Low":score<50?"Moderate":score<75?"Elevated":"High";
+  document.getElementById("sub-bio").textContent=fmt(bio,1);
+  document.getElementById("sub-phys").textContent=fmt(phys,1);
+  document.getElementById("sub-chem").textContent=fmt(chem,1);
+  document.getElementById("out-alerts").textContent=fmt(total,1);
+  document.getElementById("out-alerts-den").textContent="alerts/day · "+fmt(total/v.E*1000,2)+" per 1,000 events · core "+fmt(core,1)+"/day";
+  document.getElementById("out-triage").textContent=fmt(triage,1);
+  document.getElementById("out-queue").textContent=fmt(queue*100,0)+"%";
+  document.getElementById("queue-bar").style.width=Math.min(100,queue*100)+"%";
+  document.getElementById("out-risk").textContent=band;
+  document.getElementById("out-risk-score").textContent="score "+fmt(score,0)+" of 100";
+  buildParticles(Math.round(40+60*Math.log10(v.E/1000)));
+  draw();
+}
+["events","failed","egress","patch","layer-bio","layer-phys","layer-chem"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",update);
+  document.getElementById(id).addEventListener("change",update);
+});
+
+function resize(){
+  var r=canvas.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);
+  canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);
+  W=r.width;H=r.height;narrow=W<640;ctx.setTransform(d,0,0,d,0,0);draw();
+}
+window.addEventListener("resize",resize);
+if("IntersectionObserver" in window){new IntersectionObserver(function(en){visible=en[0].isIntersecting;}).observe(canvas);}
+resize();update();show(nodeById.triage);
+if(!reduced){(function loop(){if(visible&&!document.hidden){tick++;draw();}requestAnimationFrame(loop);})();}
+})();
+</script>
+</body>
+</html>
