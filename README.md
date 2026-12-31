@@ -1,5 +1,7 @@
 # AI Cybersecurity Skill
 
+**Live site:** https://neilbeckwith.github.io/Ai-cybersecurity-skill/ — landing page and interactive network event-flow field at https://neilbeckwith.github.io/Ai-cybersecurity-skill/field.html
+
 An evidence-based security and production-readiness checklist for applications built with AI assistance. The repository gives human reviewers and AI agents a shared audit workflow, applicability rules, a report template, and a read-only helper script.
 
 AI training and text and data mining require prior written permission from Neil Beckwith.
@@ -114,6 +116,9 @@ A worked example in the checklist records a December 2026 cleanup of a personal-
 ## Repository contents
 
 - `SKILL.md`: Agent workflow and evidence rules.
+- `index.html`: Public landing page for the skill and checklist.
+- `field.html`: Interactive network event-flow field with alert triage readout.
+- `_config.yml`: GitHub Pages configuration excluding `NOTICE.md` from publication.
 - `skill.yaml`: Skill metadata for compatible agent systems.
 - `references/checklist.md`: Complete checklist with applicability and verification guidance.
 - `templates/audit-report.md`: Fill-in audit report.
@@ -130,7 +135,7 @@ A worked example in the checklist records a December 2026 cleanup of a personal-
 
 ## GitHub Pages
 
-GitHub Pages is unnecessary for this repository. The deliverable is a skill, reference documents, a template, and a command-line helper. GitHub renders the Markdown directly, and a separate website would add deployment and maintenance surface without improving agent use.
+GitHub Pages serves a public landing page (`index.html`) summarizing the skill and checklist, plus an interactive network event-flow field (`field.html`) modelling event streams between internet edge, identity, endpoint, server, and operational-technology or laboratory zones. Sliders for event rate, failed-login ratio, egress volume, and patch latency compute alerts per day, triage load, queue pressure, and a risk band under stated illustrative assumptions. Human approval governs containment. `_config.yml` excludes `NOTICE.md` from the published site.
 
 ## Limitations
 

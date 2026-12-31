@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en-CA" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Cybersecurity Skill — evidence-based application security audit</title>
+<meta name="description" content="A defensive, evidence-based security and production-readiness checklist skill for applications built with AI assistance, with an interactive network event-flow field.">
+<script>try{var t=localStorage.getItem("ai-cyber-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
+<style>
+:root{--bg:#ffffff;--surface:#f4f7f9;--card:#ffffff;--text:#17242e;--muted:#4d6070;--border:#cfdce4;--accent:#0b5f6e;--accent2:#14532d;--warn:#8a4b00;--chip:#e6f0f3;--shadow:0 1px 4px rgba(20,50,70,.12)}
+html[data-theme="dark"]{--bg:#0d151c;--surface:#14202a;--card:#16232f;--text:#e8f0f5;--muted:#a9bcc9;--border:#2c4252;--accent:#5fc4d4;--accent2:#7fd6a4;--warn:#f0b26b;--chip:#1d303e;--shadow:0 1px 4px rgba(0,0,0,.5)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1020px;margin:0 auto;padding:0 1rem 3rem}
+header.top{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;padding:.9rem 0;border-bottom:1px solid var(--border)}
+.brand{font-weight:700;letter-spacing:.02em}.brand span{color:var(--accent)}
+nav{margin-left:auto;display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+nav a,button.toggle{color:var(--text);text-decoration:none;border:1px solid var(--border);background:var(--card);border-radius:999px;padding:.45rem .9rem;min-height:2.75rem;display:inline-flex;align-items:center;font:inherit;cursor:pointer}
+nav a.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:650}
+html[data-theme="dark"] nav a.primary{color:#06222a}
+h1{font-size:clamp(1.7rem,4.5vw,2.6rem);line-height:1.15;margin:2rem 0 .6rem}
+.lede{font-size:1.12rem;color:var(--muted);max-width:44rem;margin:.2rem 0 1.2rem}
+.cta{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.1rem 0 1.6rem}
+.cta a{border-radius:.6rem;padding:.8rem 1.2rem;text-decoration:none;font-weight:650;min-height:2.75rem;display:inline-flex;align-items:center}
+.cta .go{background:var(--accent);color:#fff}html[data-theme="dark"] .cta .go{color:#06222a}
+.cta .ghost{border:1px solid var(--border);color:var(--text);background:var(--card)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.8rem;margin:1rem 0}
+.card{background:var(--card);border:1px solid var(--border);border-radius:.8rem;padding:1rem;box-shadow:var(--shadow)}
+.card h3{margin:.1rem 0 .4rem;font-size:1.02rem}.card p{margin:.2rem 0;color:var(--muted)}
+h2{margin:2rem 0 .5rem;font-size:1.35rem}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 0}
+.chip{background:var(--chip);border:1px solid var(--border);border-radius:999px;padding:.3rem .75rem;font-size:.92rem}
+details{border:1px solid var(--border);border-radius:.8rem;background:var(--surface);padding:.4rem 1rem;margin:.7rem 0}
+summary{font-weight:650;cursor:pointer;min-height:2.75rem;display:flex;align-items:center;color:var(--accent)}
+details p,details li{color:var(--muted)}details strong{color:var(--text)}
+ol.steps li{margin:.35rem 0}
+.note{border-left:4px solid var(--accent);background:var(--surface);padding:.8rem 1rem;border-radius:0 .6rem .6rem 0}
+footer{border-top:1px solid var(--border);margin-top:2.5rem;padding-top:1rem;color:var(--muted);font-size:.92rem}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="brand">AI Cybersecurity <span>Skill</span></div>
+  <nav aria-label="Site">
+    <a href="field.html">Event-flow field</a>
+    <a href="https://github.com/neilbeckwith/Ai-cybersecurity-skill">Repository</a>
+    <button class="toggle" id="theme-toggle" type="button" aria-pressed="false">Night</button>
+  </nav>
+</header>
+
+<main>
+<h1>Audit an AI-built application with evidence, item by item.</h1>
+<p class="lede">A defensive security and production-readiness checklist for human reviewers and AI agents, built for small organizations, clinic, laboratory, and industry operators, and agent builders.</p>
+<div class="cta">
+  <a class="go" href="field.html">Open the network event-flow field</a>
+  <a class="ghost" href="https://github.com/neilbeckwith/Ai-cybersecurity-skill">Read the skill on GitHub</a>
+</div>
+
+<p class="note"><strong>Authorized defensive use.</strong> Apply the checklist to systems the operator owns or holds written authorization to assess. A person approves containment and production changes.</p>
+
+<h2>What the skill does</h2>
+<div class="grid">
+  <section class="card"><h3>Scopes the audit</h3><p>Application purpose, users, roles, data, integrations, trust boundaries, and every non-production surface enter the record first.</p></section>
+  <section class="card"><h3>Gathers evidence</h3><p>Repository code, deployed configuration, safe live checks, tests, and logs support each status. A passing build alone stays a lead.</p></section>
+  <section class="card"><h3>Decides applicability</h3><p>Each item applies, or carries a concrete reason tied to an absent feature or data flow.</p></section>
+  <section class="card"><h3>Reports and sequences fixes</h3><p>Findings carry severity, evidence, remediation, and an acceptance test, ordered by risk reduction.</p></section>
+</div>
+
+<h2>Five statuses, one per item</h2>
+<div class="chips" aria-label="Audit statuses">
+  <span class="chip"><strong>Covered</strong> — evidence shows the control works</span>
+  <span class="chip"><strong>Partial</strong> — control exists, named gap remains</span>
+  <span class="chip"><strong>Gap</strong> — applicable control missing or ineffective</span>
+  <span class="chip"><strong>Not applicable</strong> — reason stated</span>
+  <span class="chip"><strong>Unverified</strong> — evidence cannot settle the item</span>
+</div>
+
+<h2>Checklist areas</h2>
+<div class="grid">
+  <section class="card"><h3>Access, identity, request safety</h3><p>HTTPS, authentication, password hashing, sessions, authorization, input validation, injection and cross-site protections.</p></section>
+  <section class="card"><h3>APIs, secrets, dependencies</h3><p>Endpoint authorization, CORS, rate limiting, secret storage, environment variables, dependency scanning.</p></section>
+  <section class="card"><h3>Data and integrations</h3><p>Database permissions, encryption, backups with tested restore, webhooks, payments.</p></section>
+  <section class="card"><h3>Operations and quality</h3><p>Error handling, logging, monitoring, testing, CI/CD, rollback, disaster recovery.</p></section>
+  <section class="card"><h3>Product, privacy, interface</h3><p>Privacy and terms, account deletion, caching, pagination, accessibility, mobile and browser coverage.</p></section>
+  <section class="card"><h3>Crawler and content protection</h3><p>Rights-reservation notices, crawler policy, and the limits of each protection layer.</p></section>
+  <section class="card"><h3>Non-production hardening</h3><p>Staging, previews, and default platform hostnames receive production-grade protection, verified live.</p></section>
+  <section class="card"><h3>Release decision</h3><p>Ready, ready with named accepted risks, or hold for named fixes.</p></section>
+</div>
+
+<details>
+<summary>How to run an audit</summary>
+<ol class="steps">
+  <li>Clone or download the repository and point the agent at <code>SKILL.md</code>.</li>
+  <li>Supply the target repository, deployed URL where available, application purpose, user types, data types, and known constraints.</li>
+  <li>Ask for the report in the <code>templates/audit-report.md</code> format, with evidence cited for every status and secret values redacted.</li>
+  <li>Review every Gap and Unverified item before approving remediation or deployment.</li>
+</ol>
+<p>An optional read-only helper script inventories common project signals, security headers in configuration, test and CI files, dependency manifests, and secret-like patterns with values redacted. Helper output supports triage, and reviewer verification against runtime behaviour settles each item.</p>
+</details>
+
+<details>
+<summary>Why event flow and triage load matter</summary>
+<p>Small teams receive the same classes of events as large security operations centres, with fewer people available for triage. Event rate, failed-login share, egress volume, and patch latency together set alert volume and queue pressure. The companion field page models those four variables across internet edge, identity, endpoint, server, and operational-technology or laboratory zones, with alerts per day, triage hours, and a risk band computed live from the sliders.</p>
+<p>The field is an illustrative planning model with stated assumptions. Measured rates from the operator's own logs replace the illustrative coefficients before staffing or procurement decisions.</p>
+</details>
+
+<details>
+<summary>Sources</summary>
+<p>Framework names and versions verified December 2026. The checklist in this repository is an original audit workflow; the frameworks below supply shared vocabulary for governance, detection, and response outcomes (Pascoe et al., 2024).</p>
+<ul>
+  <li>Center for Internet Security. (2024). <em>CIS Critical Security Controls</em> (Version 8.1). <a href="https://www.cisecurity.org/insights/blog/ongoing-evolution-cis-critical-security-controls">cisecurity.org</a></li>
+  <li>Pascoe, C., Quinn, S., &amp; Scarfone, K. (2024). <em>The NIST Cybersecurity Framework (CSF) 2.0</em> (NIST CSWP 29). National Institute of Standards and Technology. <a href="https://doi.org/10.6028/NIST.CSWP.29">https://doi.org/10.6028/NIST.CSWP.29</a></li>
+</ul>
+<p>NIST CSF 2.0 organizes outcomes under Govern, Identify, Protect, Detect, Respond, and Recover. CIS Controls v8.1 lists 18 controls with safeguards grouped for implementation, realigned to CSF 2.0.</p>
+</details>
+</main>
+
+<footer>
+<p>AI training and text and data mining require prior written permission from Neil Beckwith.</p>
+</footer>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById("theme-toggle");
+  function sync(){var dark=document.documentElement.dataset.theme==="dark";btn.textContent=dark?"Day":"Night";btn.setAttribute("aria-pressed",dark?"true":"false");}
+  btn.addEventListener("click",function(){var next=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=next;try{localStorage.setItem("ai-cyber-theme",next);}catch(e){}sync();});
+  sync();
+})();
+</script>
+</body>
+</html>
